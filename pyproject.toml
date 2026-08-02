@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "northman-jarvis"
+version = "0.1.0"
+description = "A small voice/text assistant with Codex and OpenCode backends."
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+voice = [
+    "PyAudio>=0.2.14",
+    "SpeechRecognition>=3.10",
+    "pyttsx3>=2.90",
+]
+
+[project.scripts]
+jarvis = "jarvis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
